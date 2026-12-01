@@ -152,4 +152,4 @@ Controlador: ApiPlatoController
 | Endpoint | Descripción | PR |
 |---|---|---|
 | POST /api/v1/platos | Agrega un plato al menú de una unidad de venta | [#34](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/34) |
-| GET pendiente | pendiente | pendiente |
+| GET /api/v1/platos | Lista los platos de una unidad y filtra por nombre, precio mínimo y máximo | [#35](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/35) |
