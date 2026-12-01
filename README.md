@@ -147,9 +147,9 @@ Controlador: pendiente
 
 ### Emanuel Sotelo
 
-Controlador: pendiente
+Controlador: ApiPlatoController
 
 | Endpoint | Descripción | PR |
 |---|---|---|
-| POST pendiente | pendiente | pendiente |
+| POST /api/v1/platos | Agrega un plato al menú de una unidad de venta | [#34](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/34) |
 | GET pendiente | pendiente | pendiente |

@@ -12,6 +12,7 @@ import com.unla.epicentrogourmet.dtos.PlatoListadoDTO;
 import com.unla.epicentrogourmet.entities.Plato;
 import com.unla.epicentrogourmet.entities.UnidadVenta;
 import com.unla.epicentrogourmet.repositories.IPlatoRepository;
+import com.unla.epicentrogourmet.repositories.IUnidadVentaRepository;
 import com.unla.epicentrogourmet.services.IPlatoService;
 import com.unla.epicentrogourmet.services.IResponsableService;
 
@@ -22,16 +23,32 @@ public class PlatoService implements IPlatoService {
 
     private final IResponsableService responsableService;
 
-    public PlatoService(IPlatoRepository platoRepository, IResponsableService responsableService) {
+    private final IUnidadVentaRepository unidadVentaRepository;
+
+    public PlatoService(IPlatoRepository platoRepository, IResponsableService responsableService,
+                        IUnidadVentaRepository unidadVentaRepository) {
         this.platoRepository = platoRepository;
         this.responsableService = responsableService;
+        this.unidadVentaRepository = unidadVentaRepository;
     }
 
     @Override
     @Transactional
     public PlatoListadoDTO alta(String mailResponsable, Integer festivalId, PlatoFormDTO dto) {
         UnidadVenta unidad = responsableService.traerUnidad(mailResponsable, festivalId);
+        return agregarAlMenu(unidad, dto);
+    }
 
+    @Override
+    @Transactional
+    public PlatoListadoDTO altaPorUnidad(Integer unidadVentaId, PlatoFormDTO dto) {
+        UnidadVenta unidad = unidadVentaRepository.findById(unidadVentaId)
+                .orElseThrow(() -> new IllegalArgumentException("No existe la unidad de venta " + unidadVentaId));
+        return agregarAlMenu(unidad, dto);
+    }
+
+    // Alta comun a la web y a la API: valida y suma el plato al menu de la unidad
+    private PlatoListadoDTO agregarAlMenu(UnidadVenta unidad, PlatoFormDTO dto) {
         // Validacion de carga: no se cargan platos en un festival que ya termino
         if (unidad.getFestival().getFechaFin().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("El festival ya terminó, no se pueden cargar platos nuevos");

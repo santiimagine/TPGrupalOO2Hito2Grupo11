@@ -11,6 +11,9 @@ public interface IPlatoService {
 	//Agrega un plato al menu de la unidad que el responsable tiene en ese festival
 	PlatoListadoDTO alta(String mailResponsable, Integer festivalId, PlatoFormDTO dto);
 
+	//Igual que alta, pero identificando la unidad por su id (la API no tiene usuario logueado)
+	PlatoListadoDTO altaPorUnidad(Integer unidadVentaId, PlatoFormDTO dto);
+
 	//Platos activos del menu de la unidad, filtrados por uno o varios atributos (todos opcionales)
 	List<PlatoListadoDTO> listar(String mailResponsable, Integer festivalId, String nombre, Double precioMin, Double precioMax);
 
