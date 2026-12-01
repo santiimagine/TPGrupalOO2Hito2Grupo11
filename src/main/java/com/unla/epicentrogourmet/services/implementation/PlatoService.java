@@ -42,9 +42,12 @@ public class PlatoService implements IPlatoService {
     @Override
     @Transactional
     public PlatoListadoDTO altaPorUnidad(Integer unidadVentaId, PlatoFormDTO dto) {
-        UnidadVenta unidad = unidadVentaRepository.findById(unidadVentaId)
+        return agregarAlMenu(traerPorId(unidadVentaId), dto);
+    }
+
+    private UnidadVenta traerPorId(Integer unidadVentaId) {
+        return unidadVentaRepository.findById(unidadVentaId)
                 .orElseThrow(() -> new IllegalArgumentException("No existe la unidad de venta " + unidadVentaId));
-        return agregarAlMenu(unidad, dto);
     }
 
     // Alta comun a la web y a la API: valida y suma el plato al menu de la unidad
@@ -77,7 +80,18 @@ public class PlatoService implements IPlatoService {
     public List<PlatoListadoDTO> listar(String mailResponsable, Integer festivalId, String nombre,
                                         Double precioMin, Double precioMax) {
         UnidadVenta unidad = responsableService.traerUnidad(mailResponsable, festivalId);
+        return filtrarMenu(unidad, nombre, precioMin, precioMax);
+    }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<PlatoListadoDTO> listarPorUnidad(Integer unidadVentaId, String nombre,
+                                                 Double precioMin, Double precioMax) {
+        return filtrarMenu(traerPorId(unidadVentaId), nombre, precioMin, precioMax);
+    }
+
+    // Filtro comun a la web y a la API sobre los platos activos de la unidad
+    private List<PlatoListadoDTO> filtrarMenu(UnidadVenta unidad, String nombre, Double precioMin, Double precioMax) {
         // Validacion de carga: el rango de precios tiene que tener sentido
         if (precioMin != null && precioMax != null && precioMin > precioMax) {
             throw new IllegalArgumentException("El precio mínimo no puede ser mayor al precio máximo");

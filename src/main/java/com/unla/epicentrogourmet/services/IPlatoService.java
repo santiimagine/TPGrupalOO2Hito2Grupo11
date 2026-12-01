@@ -17,6 +17,9 @@ public interface IPlatoService {
 	//Platos activos del menu de la unidad, filtrados por uno o varios atributos (todos opcionales)
 	List<PlatoListadoDTO> listar(String mailResponsable, Integer festivalId, String nombre, Double precioMin, Double precioMax);
 
+	//Igual que listar, pero identificando la unidad por su id (lo usa la API)
+	List<PlatoListadoDTO> listarPorUnidad(Integer unidadVentaId, String nombre, Double precioMin, Double precioMax);
+
 	//Plato de la unidad que aparecio en mas pedidos en el festival. null si la unidad no tuvo pedidos.
 	PlatoDTO platoEstrella(String mailResponsable, Integer festivalId);
 
