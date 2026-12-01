@@ -55,7 +55,7 @@ public class UnidadVentaService implements IUnidadVentaService {
 
     @Override
     @Transactional
-    public UnidadVenta registrar(RegistroUnidadVentaDTO dto) {
+    public UnidadVentaDTO registrar(RegistroUnidadVentaDTO dto) {
         if (!dto.getContrasenia().equals(dto.getRepetirContrasenia())) {
             throw new IllegalArgumentException("Las contraseñas no coinciden");
         }
@@ -105,7 +105,7 @@ public class UnidadVentaService implements IUnidadVentaService {
         unidad.setFestival(festival);
         unidad.setResponsable(usuario);
 
-        return unidadVentaRepository.save(unidad);
+        return toUnidadVentaDTO(unidadVentaRepository.save(unidad));
     }
 
     @Override

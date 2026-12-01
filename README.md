@@ -120,11 +120,11 @@ http://localhost:8080/swagger-ui/index.html
 
 ### Nicolás Campusano
 
-Controlador: pendiente
+Controlador: `UnidadVentaApiController`
 
 | Endpoint | Descripción | PR |
 |---|---|---|
-| POST pendiente | pendiente | pendiente |
+| `POST /api/v1/unidades-venta` | Registra una unidad de venta con su responsable | pendiente |
 | GET pendiente | pendiente | pendiente |
 
 ### Santiago Saitz
