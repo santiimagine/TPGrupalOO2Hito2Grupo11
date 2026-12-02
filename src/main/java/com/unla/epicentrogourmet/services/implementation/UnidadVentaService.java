@@ -118,6 +118,28 @@ public class UnidadVentaService implements IUnidadVentaService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<UnidadVentaDTO> buscar(Integer festivalId, TipoUnidad tipo, Double superficieMinima, String nombre) {
+        if (!festivalRepository.existsById(festivalId)) {
+            throw new IllegalArgumentException("El festival no existe");
+        }
+        return unidadVentaRepository.findByFestivalId(festivalId).stream()
+                .filter(unidad -> tipo == null || esDelTipo(unidad, tipo))
+                .filter(unidad -> superficieMinima == null || unidad.getSuperficie() >= superficieMinima)
+                .filter(unidad -> nombre == null || nombre.isBlank()
+                        || unidad.getNombreComercial().toLowerCase().contains(nombre.trim().toLowerCase()))
+                .map(this::toUnidadVentaDTO)
+                .toList();
+    }
+
+    private boolean esDelTipo(UnidadVenta unidad, TipoUnidad tipo) {
+        return switch (tipo) {
+            case FOOD_TRUCK -> unidad instanceof FoodTruck;
+            case PUESTO_DESARMABLE -> unidad instanceof PuestoDesarmable;
+        };
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<PersonalDTO> traerPersonal(Integer unidadVentaId) {
         UnidadVenta unidad = unidadVentaRepository.findById(unidadVentaId)
                 .orElseThrow(() -> new IllegalArgumentException("La unidad de venta no existe"));

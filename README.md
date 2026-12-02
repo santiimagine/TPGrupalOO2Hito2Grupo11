@@ -125,7 +125,7 @@ Controlador: `UnidadVentaApiController`
 | Endpoint | Descripción | PR |
 |---|---|---|
 | `POST /api/v1/unidades-venta` | Registra una unidad de venta con su responsable | [#36](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/36) |
-| GET pendiente | pendiente | pendiente |
+| `GET /api/v1/unidades-venta` | Lista las unidades de un festival y filtra por tipo, superficie mínima y nombre | pendiente |
 
 ### Santiago Saitz
 
