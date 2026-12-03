@@ -14,7 +14,7 @@ public interface ICajaService {
 
 	Caja traerCajaActual(Integer cajeroId);
 
-	void cerrarCaja(Integer cajaId, Integer cajeroId);
+	String cerrarCaja(Integer cajaId, Integer cajeroId);
 
 	Caja traerOAbrirCajaDelDia (Cajero cajero, UnidadVenta unidadVenta);
 

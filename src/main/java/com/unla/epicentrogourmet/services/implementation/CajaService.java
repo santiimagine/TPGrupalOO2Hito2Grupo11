@@ -38,20 +38,25 @@ public class CajaService implements ICajaService {
 
     @Override
     @Transactional
-    public void cerrarCaja(Integer cajaId, Integer cajeroId) {
+    public String cerrarCaja(Integer cajaId, Integer cajeroId) {
+
         Caja caja = cajaRepository.findById(cajaId)
-                .orElseThrow(() -> new IllegalArgumentException("Caja inexistente"));
+                .orElseThrow(() ->
+                        new IllegalArgumentException("La caja no existe"));
 
         if (!caja.getCajero().getId().equals(cajeroId)) {
-            throw new AccessDeniedException("Esta caja no te pertenece");
+            throw new IllegalArgumentException("La caja no pertenece al cajero");
         }
-        if (caja.getEstado() == EstadoCaja.CERRADA) {
-            return;
+
+        if (EstadoCaja.CERRADA.equals(caja.getEstado())) {
+            throw new IllegalStateException("La caja ya se encuentra cerrada");
         }
+
         caja.setEstado(EstadoCaja.CERRADA);
         cajaRepository.save(caja);
-    }
 
+        return "Caja cerrada correctamente";
+    }
     @Override
     @Transactional
     public Caja traerOAbrirCajaDelDia(Cajero cajero, UnidadVenta unidadVenta) {
