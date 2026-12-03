@@ -92,13 +92,13 @@ public class EmpleadoController {
     @PostMapping("/caja/{id}/cerrar")
     public RedirectView cerrarCaja(@PathVariable Integer id, Principal principal) {
         EmpleadoDTO empleado = empleadoService.traerPorMail(principal.getName());
-        cajaService.cerrarCaja(id, empleado.getId());
+
+        Caja caja = cajaService.traerCajaActual(empleado.getId());
+        cajaService.cerrarCaja(id, empleado.getId(), caja.getUnidadVenta().getId(), caja.getFecha());
+
         return new RedirectView(ViewRouteHelper.EMPLEADO_ROOT);
     }
 }
-
-
-
 
 
 
