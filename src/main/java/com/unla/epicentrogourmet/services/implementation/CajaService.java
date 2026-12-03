@@ -4,7 +4,6 @@ import com.unla.epicentrogourmet.dtos.CajaDTO;
 import com.unla.epicentrogourmet.entities.Cajero;
 import com.unla.epicentrogourmet.entities.UnidadVenta;
 import com.unla.epicentrogourmet.repositories.IPedidoRepository;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,9 +35,9 @@ public class CajaService implements ICajaService {
                 .orElse(null);
     }
 
-    @Override
     @Transactional
-    public String cerrarCaja(Integer cajaId, Integer cajeroId) {
+    @Override
+    public String cerrarCaja(Integer cajaId, Integer cajeroId, Integer unidadVentaId, LocalDate fecha) {
 
         Caja caja = cajaRepository.findById(cajaId)
                 .orElseThrow(() ->
@@ -49,7 +48,16 @@ public class CajaService implements ICajaService {
         }
 
         if (EstadoCaja.CERRADA.equals(caja.getEstado())) {
-            throw new IllegalStateException("La caja ya se encuentra cerrada");
+            throw new IllegalArgumentException("La caja ya se encuentra cerrada");
+        }
+
+        if (!caja.getUnidadVenta().getId().equals(unidadVentaId)) {
+            throw new IllegalArgumentException("La unidad de venta no coincide");
+        }
+
+        if(!caja.getFecha().equals((fecha)))
+        {
+            throw new IllegalArgumentException("La fecha no coincide");
         }
 
         caja.setEstado(EstadoCaja.CERRADA);
@@ -57,6 +65,7 @@ public class CajaService implements ICajaService {
 
         return "Caja cerrada correctamente";
     }
+
     @Override
     @Transactional
     public Caja traerOAbrirCajaDelDia(Cajero cajero, UnidadVenta unidadVenta) {
