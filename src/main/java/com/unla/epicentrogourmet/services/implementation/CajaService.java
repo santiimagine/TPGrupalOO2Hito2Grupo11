@@ -4,7 +4,6 @@ import com.unla.epicentrogourmet.dtos.CajaDTO;
 import com.unla.epicentrogourmet.entities.Cajero;
 import com.unla.epicentrogourmet.entities.UnidadVenta;
 import com.unla.epicentrogourmet.repositories.IPedidoRepository;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,20 +35,35 @@ public class CajaService implements ICajaService {
                 .orElse(null);
     }
 
-    @Override
     @Transactional
-    public void cerrarCaja(Integer cajaId, Integer cajeroId) {
+    @Override
+    public String cerrarCaja(Integer cajaId, Integer cajeroId, Integer unidadVentaId, LocalDate fecha) {
+
         Caja caja = cajaRepository.findById(cajaId)
-                .orElseThrow(() -> new IllegalArgumentException("Caja inexistente"));
+                .orElseThrow(() ->
+                        new IllegalArgumentException("La caja no existe"));
 
         if (!caja.getCajero().getId().equals(cajeroId)) {
-            throw new AccessDeniedException("Esta caja no te pertenece");
+            throw new IllegalArgumentException("La caja no pertenece al cajero");
         }
-        if (caja.getEstado() == EstadoCaja.CERRADA) {
-            return;
+
+        if (EstadoCaja.CERRADA.equals(caja.getEstado())) {
+            throw new IllegalArgumentException("La caja ya se encuentra cerrada");
         }
+
+        if (!caja.getUnidadVenta().getId().equals(unidadVentaId)) {
+            throw new IllegalArgumentException("La unidad de venta no coincide");
+        }
+
+        if(!caja.getFecha().equals((fecha)))
+        {
+            throw new IllegalArgumentException("La fecha no coincide");
+        }
+
         caja.setEstado(EstadoCaja.CERRADA);
         cajaRepository.save(caja);
+
+        return "Caja cerrada correctamente";
     }
 
     @Override
