@@ -12,7 +12,6 @@ import com.unla.epicentrogourmet.dtos.PlatoListadoDTO;
 import com.unla.epicentrogourmet.entities.Plato;
 import com.unla.epicentrogourmet.entities.UnidadVenta;
 import com.unla.epicentrogourmet.repositories.IPlatoRepository;
-import com.unla.epicentrogourmet.repositories.IUnidadVentaRepository;
 import com.unla.epicentrogourmet.services.IPlatoService;
 import com.unla.epicentrogourmet.services.IResponsableService;
 
@@ -23,35 +22,16 @@ public class PlatoService implements IPlatoService {
 
     private final IResponsableService responsableService;
 
-    private final IUnidadVentaRepository unidadVentaRepository;
-
-    public PlatoService(IPlatoRepository platoRepository, IResponsableService responsableService,
-                        IUnidadVentaRepository unidadVentaRepository) {
+    public PlatoService(IPlatoRepository platoRepository, IResponsableService responsableService) {
         this.platoRepository = platoRepository;
         this.responsableService = responsableService;
-        this.unidadVentaRepository = unidadVentaRepository;
     }
 
     @Override
     @Transactional
     public PlatoListadoDTO alta(String mailResponsable, Integer festivalId, PlatoFormDTO dto) {
         UnidadVenta unidad = responsableService.traerUnidad(mailResponsable, festivalId);
-        return agregarAlMenu(unidad, dto);
-    }
 
-    @Override
-    @Transactional
-    public PlatoListadoDTO altaPorUnidad(Integer unidadVentaId, PlatoFormDTO dto) {
-        return agregarAlMenu(traerPorId(unidadVentaId), dto);
-    }
-
-    private UnidadVenta traerPorId(Integer unidadVentaId) {
-        return unidadVentaRepository.findById(unidadVentaId)
-                .orElseThrow(() -> new IllegalArgumentException("No existe la unidad de venta " + unidadVentaId));
-    }
-
-    // Alta comun a la web y a la API: valida y suma el plato al menu de la unidad
-    private PlatoListadoDTO agregarAlMenu(UnidadVenta unidad, PlatoFormDTO dto) {
         // Validacion de carga: no se cargan platos en un festival que ya termino
         if (unidad.getFestival().getFechaFin().isBefore(LocalDate.now())) {
             throw new IllegalArgumentException("El festival ya terminó, no se pueden cargar platos nuevos");
@@ -80,18 +60,7 @@ public class PlatoService implements IPlatoService {
     public List<PlatoListadoDTO> listar(String mailResponsable, Integer festivalId, String nombre,
                                         Double precioMin, Double precioMax) {
         UnidadVenta unidad = responsableService.traerUnidad(mailResponsable, festivalId);
-        return filtrarMenu(unidad, nombre, precioMin, precioMax);
-    }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<PlatoListadoDTO> listarPorUnidad(Integer unidadVentaId, String nombre,
-                                                 Double precioMin, Double precioMax) {
-        return filtrarMenu(traerPorId(unidadVentaId), nombre, precioMin, precioMax);
-    }
-
-    // Filtro comun a la web y a la API sobre los platos activos de la unidad
-    private List<PlatoListadoDTO> filtrarMenu(UnidadVenta unidad, String nombre, Double precioMin, Double precioMax) {
         // Validacion de carga: el rango de precios tiene que tener sentido
         if (precioMin != null && precioMax != null && precioMin > precioMax) {
             throw new IllegalArgumentException("El precio mínimo no puede ser mayor al precio máximo");
