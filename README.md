@@ -129,7 +129,7 @@ Controlador: `UnidadVentaApiController`
 
 ### Santiago Saitz
 
-Controlador: CajaApiController
+Controlador: `CajaApiController`
 
 | Endpoint | Descripción | PR |
 |---|---|---|
