@@ -4,6 +4,7 @@ import com.unla.epicentrogourmet.dtos.CajaDTO;
 import com.unla.epicentrogourmet.entities.Cajero;
 import com.unla.epicentrogourmet.entities.UnidadVenta;
 import com.unla.epicentrogourmet.repositories.IPedidoRepository;
+import com.unla.epicentrogourmet.repositories.IUnidadVentaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,10 +22,14 @@ public class CajaService implements ICajaService {
 
     private final ICajaRepository cajaRepository;
     private final IPedidoRepository pedidoRepository;
+    private final IUnidadVentaRepository unidadVentaRepository;
 
-    public CajaService(ICajaRepository cajaRepository, IPedidoRepository pedidoRepository) {
+    public CajaService(ICajaRepository cajaRepository,
+                       IPedidoRepository pedidoRepository,
+                       IUnidadVentaRepository unidadVentaRepository) {
         this.cajaRepository = cajaRepository;
         this.pedidoRepository = pedidoRepository;
+        this.unidadVentaRepository = unidadVentaRepository;
     }
 
     @Override
@@ -128,5 +133,38 @@ public class CajaService implements ICajaService {
 
         return total;
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CajaDTO> buscar(Integer unidadVentaId, EstadoCaja estado,
+                                LocalDate fechaDesde, LocalDate fechaHasta) {
+
+
+        if (!unidadVentaRepository.existsById(unidadVentaId)) {
+            throw new IllegalArgumentException("La unidad de venta no existe");
+        }
+
+        if (fechaDesde != null && fechaHasta != null && fechaDesde.isAfter(fechaHasta)) {
+            throw new IllegalArgumentException("La fecha desde no puede ser posterior a la fecha hasta");
+        }
+
+        return cajaRepository.filtrar(unidadVentaId, estado, fechaDesde, fechaHasta)
+                .stream()
+                .map(this::aDTO)
+                .toList();
+    }
+
+    private CajaDTO aDTO(Caja caja) {
+        CajaDTO dto = new CajaDTO();
+        dto.setId(caja.getId());
+        dto.setFecha(caja.getFecha());
+        dto.setUnidadVenta(caja.getUnidadVenta().getNombreComercial()
+                + " (" + caja.getUnidadVenta().getFestival().getNombre() + ")");
+        dto.setMontoTotal(caja.getMontoTotal());
+        dto.setEstado(caja.getEstado().name());
+        return dto;
+    }
+
+
 
 }
