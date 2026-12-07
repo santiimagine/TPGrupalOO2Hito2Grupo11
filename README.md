@@ -129,11 +129,11 @@ Controlador: `UnidadVentaApiController`
 
 ### Santiago Saitz
 
-Controlador: pendiente
+Controlador: CajaApiController
 
 | Endpoint | Descripción | PR |
 |---|---|---|
-| `POST /api/v1/cajas/cerrar ` | Cierre de caja (3 parámetros) | [#40](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/40) |
+| `POST /api/v1/cajas/cerrar ` | Cierre de caja (4 parámetros) | [#40](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/40) |
 | GET pendiente | pendiente | pendiente |
 
 ### Francisco Robles Acuña
