@@ -133,8 +133,8 @@ Controlador: `CajaApiController`
 
 | Endpoint | Descripción | PR |
 |---|---|---|
-| `POST /api/v1/cajas/cerrar` | Cierre de caja (4 parámetros) | [#40](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/40) |
-| `GET /api/v1/cajas` | Filtrar cajas (4 parámetros) | [#42](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/42) |
+| `POST /api/v1/cajas/cerrar` | Cierre de caja [4 parámetros:  (idCaja, idCajero, idUnidadVenta, fecha)] | [#40](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/40) |
+| `GET /api/v1/cajas` | Filtrar cajas [4 parámetros: (idUnidadVenta, EstadoCaja, fechaDesde, fechaHasta)] | [#42](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/42) |
 
 ### Francisco Robles Acuña
 
