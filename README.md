@@ -138,11 +138,11 @@ Controlador: `CajaApiController`
 
 ### Francisco Robles Acuña
 
-Controlador: pendiente
+Controlador: `EmpleadoApiController`
 
 | Endpoint | Descripción | PR |
 |---|---|---|
-| POST pendiente | pendiente | pendiente |
+| `POST /api/v1/empleados` | Da de alta un empleado (cocinero o cajero) en una unidad de venta | [#43](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/43) |
 | GET pendiente | pendiente | pendiente |
 
 ### Emanuel Sotelo
