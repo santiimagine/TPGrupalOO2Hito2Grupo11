@@ -64,6 +64,24 @@ public class GestionEmpleadoService implements IGestionEmpleadoService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<EmpleadoGestionDTO> traerActivosPorUnidad(Integer unidadVentaId, String texto, LocalDate fechaDesde, LocalDate fechaHasta, TipoEmpleado tipoEmpleado) {
+
+        UnidadVenta uv = unidadVentaRepository.findById(unidadVentaId)
+                .orElseThrow(() -> new IllegalArgumentException("La unidad de venta no existe."));
+
+        FiltroEmpleadoDTO filtro = new FiltroEmpleadoDTO();
+        filtro.setTexto(texto);
+        filtro.setFechaDesde(fechaDesde);
+        filtro.setFechaHasta(fechaHasta);
+        filtro.setTipoEmpleado(tipoEmpleado);
+        filtro.setUnidadVentaId(unidadVentaId);
+
+        return traerActivos(uv.getResponsable().getMail(), filtro);
+
+    }
+
+    @Override
     @Transactional
     public Map<Integer, String> traerUnidadesResponsable(String mailResponsable) {
 
