@@ -164,6 +164,26 @@ public class GestionEmpleadoService implements IGestionEmpleadoService {
 
     }
 
+    @Override
+    @Transactional
+    public EmpleadoGestionDTO altaPorUnidad(EmpleadoFormDTO dto) {
+
+        if (dto.getUnidadVentaId() == null)
+            throw new IllegalArgumentException("Debe elegir la unidad de venta");
+
+        UnidadVenta uv = unidadVentaRepository.findById(dto.getUnidadVentaId())
+                .orElseThrow(() -> new IllegalArgumentException("La unidad de venta no existe."));
+
+        String mailResponsable = uv.getResponsable().getMail();
+
+        darDeAlta(dto, mailResponsable);
+
+        Empleado empleado = empleadoRepository.findByDni(dto.getDni())
+                .orElseThrow(() -> new IllegalArgumentException("No se pudo recuperar el empleado creado."));
+
+        return convertirADto(empleado, mailResponsable);
+    }
+
     private EmpleadoGestionDTO convertirADto(Empleado e, String mailResponsable){
 
         EmpleadoGestionDTO dto = new EmpleadoGestionDTO();
