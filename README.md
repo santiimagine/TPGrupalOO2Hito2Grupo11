@@ -143,7 +143,7 @@ Controlador: `EmpleadoApiController`
 | Endpoint | Descripción | PR |
 |---|---|---|
 | `POST /api/v1/empleados` | Da de alta un empleado (cocinero o cajero) en una unidad de venta | [#43](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/43) |
-| GET pendiente | pendiente | pendiente |
+| `GET /api/v1/empleados` | Lista los empleados activos de una unidad y filtra por texto, fechas de ingreso y tipo | [#44](https://github.com/santiimagine/TPGrupalOO2Hito2Grupo11/pull/44) |
 
 ### Emanuel Sotelo
 

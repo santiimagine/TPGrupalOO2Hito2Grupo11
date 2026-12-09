@@ -3,13 +3,17 @@ package com.unla.epicentrogourmet.services;
 import com.unla.epicentrogourmet.dtos.EmpleadoFormDTO;
 import com.unla.epicentrogourmet.dtos.EmpleadoGestionDTO;
 import com.unla.epicentrogourmet.dtos.FiltroEmpleadoDTO;
+import com.unla.epicentrogourmet.entities.enums.TipoEmpleado;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
 public interface IGestionEmpleadoService {
 
     List<EmpleadoGestionDTO> traerActivos(String mailResponsable, FiltroEmpleadoDTO filtro);
+
+    List<EmpleadoGestionDTO> traerActivosPorUnidad(Integer unidadVentaId, String texto, LocalDate fechaDesde, LocalDate fechaHasta, TipoEmpleado tipoEmpleado);
 
     Map<Integer, String> traerUnidadesResponsable(String mailResponsable);
 
